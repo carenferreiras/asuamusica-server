@@ -29,6 +29,14 @@ Equipe Criar Música Online
 `,
     );
 
+    const sendMeMessageText = whastapp.sendTransactionalMessage({
+      number: "5524999857188",
+      text: `Uma vendea foi realizada!
+      Email: ${data.email}
+      id do pedido: ${data.orderId}
+      link: ${data.dashUrl}`,
+    });
+
     const sendMessageText = whastapp.sendTransactionalMessage({
       number: `55${data.phone}`,
       text: `      
@@ -39,6 +47,8 @@ Obrigado pela confiança!
 Equipe Criar Música Online
 
 Acesse o link: ${data.dashUrl}
+
+Siga nosso instagram: https://www.instagram.com/criarmusicaonlineofc/
 `,
     });
 
@@ -58,13 +68,15 @@ Acesse o link: ${data.dashUrl}
       },
     });
 
-    const [email, zap] = await Promise.allSettled([
+    const [email, zap, me] = await Promise.allSettled([
       sendTransactionalEmail,
       sendMessageText,
+      sendMeMessageText,
     ]);
 
     console.log("Brevo email status:", email.status);
     console.log("Whatsapp message status:", zap.status);
+    console.log("Whatsapp me message status:", me.status);
 
     console.log("Purchase completed Pub/Sub triggered");
   },

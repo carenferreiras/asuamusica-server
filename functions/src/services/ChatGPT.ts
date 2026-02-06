@@ -29,7 +29,10 @@ export const enchancePrompt = (prompt: OrderType) => {
      3. O refrão deve ser forte, emocional e facilmente repetível, funcionando bem para performance musical.
      4. Os versos devem ser cantáveis, com frases naturais, métrica simples e boa fluidez rítmica.
      5. A letra deve ser original, coerente com o contexto fornecido e refletir claramente a relação, a ocasião e a emoção descritas (quando informadas).
-     6. Não inclua títulos, comentários, explicações, emojis, aspas ou qualquer texto fora da letra.     
+     6. Não inclua títulos, comentários, explicações, emojis, aspas ou qualquer texto fora da letra.    
+     7. Não deixe explicitito o estilo ou o clima da música na letra.
+     8. O titulo da música deve ser criativo e refletir o tema ou a emoção principal da letra.
+     9. Nunca utilize o estilo musical, clima ou ocasião como titulo da música.
 
   Output only the lyrics without any additional text or formatting.
 

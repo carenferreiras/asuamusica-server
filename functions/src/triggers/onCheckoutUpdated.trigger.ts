@@ -36,6 +36,7 @@ export const onCheckoutUpdated = functions.firestore.onDocumentUpdated(
     ) {
       await pubsub.topic("new-purchase").publishMessage({
         json: {
+          phone: afterData.phone,
           email: afterData.email,
           dashUrl: `https://www.criarmusica.online/dash/${afterData.orderId}`,
           orderId: afterData.orderId,
