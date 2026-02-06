@@ -16,7 +16,7 @@ export const musicDelivery = functions.tasks.onTaskDispatched(
     const payloadParsed = JSON.parse(payload);
 
     const tagRaw = enhanceTagPrompt(payloadParsed.style, payloadParsed.mood);
-    const lyrics = payloadParsed.lyrics;
+    const lyrics = payloadParsed.approvedLyrics;
     const title = payloadParsed.title;
 
     console.log({ payload, attempts, jobId });
