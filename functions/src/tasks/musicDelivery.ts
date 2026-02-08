@@ -10,6 +10,9 @@ export const musicDelivery = functions.tasks.onTaskDispatched(
       maxDispatchesPerSecond: 2,
     },
     timeoutSeconds: 300,
+    retryConfig: {
+      maxAttempts: 1, // executa só uma vez
+    },
   },
   async (request) => {
     const { payload, attempts, jobId } = request.data;

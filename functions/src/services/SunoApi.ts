@@ -185,6 +185,21 @@ export const enhanceTagPrompt = (style: string, mood: string) => {
 
     case "forro-triste":
       return "Crie uma música forró triste, com melodia melancólica, sanfona chorada, voz carregada de emoção e letra sobre despedida, saudade e amor perdido.";
+    /* ====== FUNK */
+    case "funk-romantico":
+      return "Crie um funk brasileiro romântico atual (estética 2024–2026), estilo funk melody moderno, com beat limpo, grave marcante e BPM entre 130–150. Synths emotivos e atmosfera envolvente. Letra sobre amor real, conexão, saudade e relacionamento, com linguagem atual e refrão forte e viral.";
+
+    case "funk-feliz":
+      return "Crie um funk brasileiro atual e animado, estilo baile moderno, com batida forte, groove dançante e BPM entre 145–160. Energia de festa, vibe alto astral e refrão chiclete com linguagem popular de hoje. Letra sobre curtição, amigos, rolê e momentos felizes.";
+
+    case "funk-relaxante":
+      return "Crie um funk brasileiro atual mais leve e suave, com beat minimalista, grave controlado e synths ambientes. Flow melódico e voz suave. Letra simples e moderna sobre momentos tranquilos, carinho, romance leve e conexão, com refrão fácil e envolvente.";
+
+    case "funk-epico":
+      return "Crie um funk brasileiro atual e impactante, inspirado no mandelão e bruxaria, com beat pesado, graves intensos e construção crescente. Atmosfera imersiva e moderna. Letra sobre conquista, superação e vitória, com refrão forte e marcante.";
+
+    case "funk-triste":
+      return "Crie um funk brasileiro triste e atual (estética 2024–2026), estilo funk melody emocional, com beat mais lento (130–145 BPM), graves profundos e synths melancólicos. Voz carregada de emoção e interpretação intensa. Letra sobre saudade, término, distância e sentimentos não resolvidos, com linguagem moderna e refrão marcante e fácil de se identificar.";
     /* =======================
      DEFAULT
   ======================= */
