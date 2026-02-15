@@ -50,6 +50,11 @@ const workers = {
 };
 
 export const jobProcessor = functions.tasks.onTaskDispatched(
+  {
+    retryConfig: {
+      maxAttempts: 1, // executa só uma vez
+    },
+  },
   async (request) => {
     const { payload } = request.data;
 
