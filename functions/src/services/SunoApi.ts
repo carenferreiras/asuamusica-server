@@ -235,32 +235,45 @@ export default class SunoApi {
     vocalGender,
     model,
   }: GeneratePayload) {
-    const response = await fetch(`${this.baseURL}/generate`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${SUNO_API_KEY.value()}`,
-      },
-      body: JSON.stringify({
-        customMode: true,
-        instrumental: false,
-        model: model,
-        callBackUrl: "https://songer.vercel.app/api/webhook/song",
-        prompt,
-        title,
-        style: tags,
-        negativeTags: vocalGender == "f" ? "male voice" : "female voice",
-        vocalGender: vocalGender,
-      }),
-    });
+    // const payloadFallback = {
+    //   prompt,
+    //   tags,
+    //   "vocal_gender": vocalGender,
+    //   "model": "chirp-crow",
+    //   "webhook": {
+    //     "url": "https://songer.vercel.app/api/webhook/song",
+    //   },
+    // };
 
-    if (!response.ok) {
-      console.log("Response Status:", response.status);
-      console.log("Response Status Text:", response.statusText);
-      throw new Error(`Failed to generate music: ${response.statusText}`);
+    // Tenta primeiro com a API principal
+    try {
+      const response = await fetch(`${this.baseURL}/generate`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${SUNO_API_KEY.value()}`,
+        },
+        body: JSON.stringify({
+          customMode: true,
+          instrumental: false,
+          model: model,
+          callBackUrl: "https://songer.vercel.app/api/webhook/song",
+          prompt,
+          title,
+          style: tags,
+          negativeTags: vocalGender == "f" ? "male voice" : "female voice",
+          vocalGender: vocalGender,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Primary API failed: ${response.statusText}`);
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.log("Primary API failed, trying fallback API...", error);
     }
-
-    return await response.json();
   }
 
   static async getMusicStatus(ids: string): Promise<GetMusicStatusResponse[]> {
