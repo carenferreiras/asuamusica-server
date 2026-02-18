@@ -1,1 +1,1 @@
-export { default as exampleRoutes } from "./example.routes";
+export { default as webhookZapRoutes } from "./webhook-zap.routes";

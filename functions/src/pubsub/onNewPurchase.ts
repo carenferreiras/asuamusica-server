@@ -37,20 +37,20 @@ Equipe Criar Música Online
       link: ${data.dashUrl}`,
     });
 
-    const sendMessageText = whastapp.sendTransactionalMessage({
-      number: `55${data.phone}`,
-      text: `      
-Seu pagamento foi processado com sucesso!
-Sua música já está disponível para você acessar e compartilhar.
+    //     const sendMessageText = whastapp.sendTransactionalMessage({
+    //       number: `55${data.phone}`,
+    //       text: `
+    // Seu pagamento foi processado com sucesso!
+    // Sua música já está disponível para você acessar e compartilhar.
 
-Obrigado pela confiança!
-Equipe Criar Música Online
+    // Obrigado pela confiança!
+    // Equipe Criar Música Online
 
-Acesse o link: ${data.dashUrl}
+    // Acesse o link: ${data.dashUrl}
 
-Siga nosso instagram: https://www.instagram.com/criarmusicaonlineofc/
-`,
-    });
+    // Siga nosso instagram: https://www.instagram.com/criarmusicaonlineofc/
+    // `,
+    //     });
 
     const sendTransactionalEmail = brevo.sendTransactionalEmail({
       subject: "Sua música foi liberada! - Criar Música Online",
@@ -68,15 +68,14 @@ Siga nosso instagram: https://www.instagram.com/criarmusicaonlineofc/
       },
     });
 
-    const [email, zap, me] = await Promise.allSettled([
+    const [email, zap] = await Promise.allSettled([
       sendTransactionalEmail,
-      sendMessageText,
       sendMeMessageText,
     ]);
 
     console.log("Brevo email status:", email.status);
     console.log("Whatsapp message status:", zap.status);
-    console.log("Whatsapp me message status:", me.status);
+    // console.log("Whatsapp me message status:", me.status);
 
     console.log("Purchase completed Pub/Sub triggered");
   },

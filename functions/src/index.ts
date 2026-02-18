@@ -1,5 +1,7 @@
 import * as admin from "firebase-admin/app";
 import { defineSecret } from "firebase-functions/params";
+import * as functions from "firebase-functions/v2";
+import { app } from "./api";
 
 admin.initializeApp();
 
@@ -11,3 +13,4 @@ export const ZAP_API_KEY = defineSecret("ZAP_API_KEY");
 exports.trigger = require("./triggers");
 exports.task = require("./tasks");
 exports.pubsub = require("./pubsub");
+exports.api = functions.https.onRequest(app);

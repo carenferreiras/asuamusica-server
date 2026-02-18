@@ -1,1 +1,1 @@
-export { default as ExampleController } from "./example.controller";
+export { default as WebhookZapController } from "./webhook-zap.controller";

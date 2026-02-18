@@ -1,8 +1,8 @@
 /* eslint-disable max-len */
 import { onMessagePublished } from "firebase-functions/pubsub";
-import { BREVO_API_KEY, ZAP_API_KEY } from "..";
+import { BREVO_API_KEY } from "..";
 import Brevo from "../services/Brevo";
-import Whatsapp from "../services/Whatsapp";
+// import Whatsapp from "../services/Whatsapp";
 
 export const onLyricsCompleted = onMessagePublished(
   "lyrics-completed",
@@ -10,17 +10,17 @@ export const onLyricsCompleted = onMessagePublished(
     const { message, subscription } = event.data;
 
     const brevo = new Brevo(BREVO_API_KEY.value());
-    const whastapp = new Whatsapp(ZAP_API_KEY.value());
+    // const whastapp = new Whatsapp(ZAP_API_KEY.value());
 
     const data = message.json;
 
     const PREVIEW_READY_TEMPLATE_ID = 3;
 
-    const sendMessageText = whastapp.sendTransactionalMessage({
-      number: `55${data.phone}`,
-      text: `Prontinho! 🚀
-        Sua letra já está disponível. acesse: ${data.previewUrl}`,
-    });
+    // const sendMessageText = whastapp.sendTransactionalMessage({
+    //   number: `55${data.phone}`,
+    //   text: `Prontinho! 🚀
+    //     Sua letra já está disponível. acesse: ${data.previewUrl}`,
+    // });
 
     const sendTransactionalEmail = brevo.sendTransactionalEmail({
       subject: "Sua letra está pronta! - Criar Música Online",
@@ -35,7 +35,7 @@ export const onLyricsCompleted = onMessagePublished(
       },
     });
 
-    await Promise.allSettled([sendTransactionalEmail, sendMessageText]);
+    await Promise.allSettled([sendTransactionalEmail]);
 
     console.log("Lyrics Preview completed Pub/Sub triggered", {
       data,
