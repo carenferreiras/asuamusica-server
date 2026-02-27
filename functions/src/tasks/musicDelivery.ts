@@ -11,7 +11,7 @@ export const musicDelivery = functions.tasks.onTaskDispatched(
     },
     timeoutSeconds: 300,
     retryConfig: {
-      maxAttempts: 1, // executa só uma vez
+      maxAttempts: 3, // executa só uma vez
     },
   },
   async (request) => {
@@ -46,7 +46,7 @@ export const musicDelivery = functions.tasks.onTaskDispatched(
         title: title,
         model: "V5",
         prompt: lyrics,
-        tags: upsampledTags,
+        tags: tagRaw,
         vocalGender: payloadParsed.vocal,
       });
 
