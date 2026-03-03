@@ -70,6 +70,7 @@ export const onJobUpdated = functions.firestore.onDocumentUpdated(
       ) {
         await pubsub.topic("preview-completed").publishMessage({
           json: {
+            orderId: afterData.orderId,
             phone: orderData.owner.phone,
             email: orderData.owner.email,
             previewUrl: `https://www.criarmusica.online/create?s=${afterData.orderId}`,

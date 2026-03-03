@@ -2,6 +2,7 @@ import { onMessagePublished } from "firebase-functions/pubsub";
 import Brevo from "../services/Brevo";
 import { BREVO_API_KEY, ZAP_API_KEY } from "..";
 import Whatsapp from "../services/Whatsapp";
+import * as admin from "firebase-admin";
 
 export const onNewPurchase = onMessagePublished(
   "new-purchase",
@@ -12,8 +13,15 @@ export const onNewPurchase = onMessagePublished(
     const whastapp = new Whatsapp(ZAP_API_KEY.value());
 
     const data = message.json;
+    const orderId = data.orderId as string;
 
     const PURCHASE_SUCCESS_TEMPLATE_ID = 2;
+
+    const db = admin.firestore();
+    const orderTracking = await db
+      .collection("order_trackings")
+      .doc(orderId)
+      .get();
 
     console.log(
       "New purchase data received:",
@@ -31,26 +39,30 @@ Equipe Criar Música Online
 
     const sendMeMessageText = whastapp.sendTransactionalMessage({
       number: "5524999857188",
-      text: `Uma vendea foi realizada!
+      text: `Nova venda realizada! 
+      
+      Valor: ${data.amount}
       Email: ${data.email}
-      id do pedido: ${data.orderId}
-      link: ${data.dashUrl}`,
+      ID do pedido: ${orderId}
+      Link: ${data.dashUrl}
+      Player: https://www.criarmusica.online/player/${orderId}`,
     });
 
-    //     const sendMessageText = whastapp.sendTransactionalMessage({
-    //       number: `55${data.phone}`,
-    //       text: `
-    // Seu pagamento foi processado com sucesso!
-    // Sua música já está disponível para você acessar e compartilhar.
+    if (orderTracking.exists) {
+      await whastapp.sendTransactionalMessage({
+        number: `55${data.phone}`,
+        text: `
+      Seu pagamento foi processado com sucesso!
+      Sua música já está disponível para você acessar e compartilhar.
+      Obrigado pela confiança!
+ 
+      Acesse o link: ${data.dashUrl}
+      Link do player personalizado: https://www.criarmusica.online/player/${orderId}
 
-    // Obrigado pela confiança!
-    // Equipe Criar Música Online
-
-    // Acesse o link: ${data.dashUrl}
-
-    // Siga nosso instagram: https://www.instagram.com/criarmusicaonlineofc/
-    // `,
-    //     });
+      Siga nosso instagram: https://www.instagram.com/criarmusicaonlineofc/
+      `,
+      });
+    }
 
     const sendTransactionalEmail = brevo.sendTransactionalEmail({
       subject: "Sua música foi liberada! - Criar Música Online",

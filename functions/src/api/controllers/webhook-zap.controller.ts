@@ -38,7 +38,7 @@ export default class WebhookZapController {
 
           await zap.sendTransactionalMessage({
             number: "5524999857188",
-            text: `Received webhook for unknown order ID: ${orderId} from ${from} in instance ${instance}`,
+            text: `Received webhook for unknown order ID: ${orderId} from ${from} in instance ${instance}. Message: ${conversation}`,
           });
 
           return res.json(200).json({ status: "success", data: [] });
@@ -50,6 +50,14 @@ export default class WebhookZapController {
         const makeUrl = `https://www.criarmusica.online/create?s=${orderId}`;
 
         const message = `Olá! Recebemos seu pedido. Você pode acompanhar o status do seu pedido aqui: ${makeUrl}`;
+
+        if (orderId) {
+          await db.collection("order_trackings").doc(orderId).set({
+            orderId: orderId,
+            number: phone.trim(),
+            createdAt: new Date(),
+          });
+        }
 
         await zap.sendTransactionalMessage({
           number: phone.trim(),
