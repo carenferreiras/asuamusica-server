@@ -20,26 +20,10 @@ export const musicDelivery = functions.tasks.onTaskDispatched(
 
     const tagRaw = enhanceTagPrompt(payloadParsed.style, payloadParsed.mood);
 
-    const tags = await fetch("http://212.85.2.193/api/generate_tag", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        original_tags: tagRaw,
-      }),
-    });
-
-    let upsampledTags = tagRaw;
-    if (tags.ok) {
-      const tagsJson = await tags.json();
-      upsampledTags = tagsJson.upsampled_tags;
-    }
-
     const lyrics = payloadParsed.approvedLyrics;
     const title = payloadParsed.title;
 
-    console.log({ payload, attempts, jobId, upsampledTags });
+    console.log({ payload, attempts, jobId });
     const db = admin.firestore();
     try {
       const response = await SunoApi.generateMusic({

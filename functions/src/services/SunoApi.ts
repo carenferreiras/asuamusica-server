@@ -47,7 +47,41 @@ export const enhanceTagPrompt = (style: string, mood: string) => {
 
     case "sertanejo-triste":
       return "Crie uma música sertanejo triste, com voz carregada de emoção, melodia lenta, letra sobre término, saudade e amor não correspondido.";
+    /* =======================
+     MPB
+  ======================= */
+    case "mpb-romantico":
+      return "Crie uma música MPB romântica brasileira, com melodia suave e envolvente, voz emotiva e letra poética sobre amor, paixão e conexão profunda.";
 
+    case "mpb-feliz":
+      return "Crie uma música MPB feliz, leve e vibrante, com ritmo contagiante, voz alegre e letra sobre celebração, amor correspondido e momentos felizes.";
+
+    case "mpb-relaxante":
+      return "Crie uma música MPB relaxante, com melodia suave, voz acolhedora, ritmo calmo e letra leve sobre paz, amor tranquilo e simplicidade.";
+
+    case "mpb-epico":
+      return "Crie uma música MPB épico, com interpretação intensa, crescimento emocional, refrão poderoso e letra sobre superação, jornada e conquistas.";
+
+    case "mpb-triste":
+      return "Crie uma música MPB triste, com voz carregada de emoção, melodia lenta, letra sobre término, saudade e amor não correspondido.";
+
+    /* =======================
+     SAMBA
+  ======================= */
+    case "samba-romantico":
+      return "Crie uma música samba romântica brasileira, com ritmo envolvente, voz emotiva e letra apaixonada sobre amor, saudade e conexão profunda.";
+
+    case "samba-feliz":
+      return "Crie uma música samba feliz, animada e vibrante, com ritmo contagiante, voz alegre e letra sobre celebração, amor correspondido e momentos felizes.";
+
+    case "samba-relaxante":
+      return "Crie uma música samba relaxante, com melodia suave, voz acolhedora, ritmo calmo e letra leve sobre paz, amor tranquilo e simplicidade.";
+
+    case "samba-epico":
+      return "Crie uma música samba épico, com interpretação intensa, crescimento emocional, refrão poderoso e letra sobre superação, jornada e conquistas.";
+
+    case "samba-triste":
+      return "Crie uma música samba triste, com voz carregada de emoção, melodia lenta, letra sobre término, saudade e amor não correspondido.";
     /* =======================
      ACÚSTICO
   ======================= */
@@ -160,7 +194,7 @@ export const enhanceTagPrompt = (style: string, mood: string) => {
       return "Crie uma música gospel romântica brasileira, com melodia suave e inspiradora, voz emotiva e cheia de fé, letra sobre amor abençoado por Deus, propósito, cuidado, entrega e um relacionamento conduzido pela vontade do Senhor.";
 
     case "gospel-feliz":
-      return "Crie uma música gospel feliz, alegre e vibrante, com ritmo contagiante, voz confiante e letra de louvor, gratidão e celebração da fé.";
+      return "Crie uma música gospel romântica brasileira, com melodia suave e inspiradora, voz emotiva e cheia de fé, letra sobre amor abençoado por Deus, propósito, cuidado, entrega e um relacionamento conduzido pela vontade do Senhor.";
 
     case "gospel-relaxante":
       return "Crie uma música gospel relaxante, com harmonia leve, ritmo calmo, voz suave e letra que transmita paz, descanso espiritual e confiança em Deus.";
@@ -204,7 +238,7 @@ export const enhanceTagPrompt = (style: string, mood: string) => {
      DEFAULT
   ======================= */
     default:
-      return `Crie um  ${style} ${mood} moderno com voz marcante, flow bem definido, melodia envolvente e letra emocional alinhada ao estilo e clima escolhidos.`;
+      return `Crie um  ${style} ${mood}`;
   }
 };
 
