@@ -47,9 +47,9 @@ export default class WebhookZapController {
         // 5524999857188@s.whatsapp.net
         const phone = from.replace("@s.whatsapp.net", "");
 
-        const makeUrl = `https://www.criarmusica.online/create?s=${orderId}`;
+        // const makeUrl = `https://www.criarmusica.online/create?s=${orderId}`;
 
-        const message = `Olá! Recebemos seu pedido. Você pode acompanhar o status do seu pedido aqui: ${makeUrl}`;
+        // const message = `Olá! Recebemos seu pedido. Você pode acompanhar o status do seu pedido aqui: ${makeUrl}`;
 
         if (orderId) {
           await db.collection("order_trackings").doc(orderId).set({
@@ -58,11 +58,6 @@ export default class WebhookZapController {
             createdAt: new Date(),
           });
         }
-
-        await zap.sendTransactionalMessage({
-          number: phone.trim(),
-          text: message,
-        });
       }
 
       return res.json(200).json({ status: "success", data: [] });
